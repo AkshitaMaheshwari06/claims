@@ -1,0 +1,17 @@
+# Test overrides. Kept minimal on purpose: the further test configuration drifts from
+# application.yml, the less the tests are testing.
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+
+claims:
+  seed-data: false        # tests build their own fixtures; seeded rows would skew every total
+  kafka:
+    enabled: false        # no broker in the test run; the outbox is asserted directly
+
+logging:
+  level:
+    com.chubb.claims: INFO
+    org.hibernate.SQL: WARN
