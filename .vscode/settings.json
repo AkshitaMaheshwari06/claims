@@ -1,0 +1,17 @@
+{
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.compile.nullAnalysis.mode": "automatic",
+  "java.format.settings.url": "https://raw.githubusercontent.com/google/styleguide/gh-pages/eclipse-java-google-style.xml",
+  "editor.formatOnSave": true,
+  "editor.rulers": [120],
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "[typescript]": { "editor.defaultFormatter": "vscode.typescript-language-features" },
+  "typescript.preferences.importModuleSpecifier": "relative",
+  "github.copilot.enable": { "*": true, "plaintext": false },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/target": true,
+    "**/.angular": true
+  }
+}

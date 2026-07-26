@@ -1,0 +1,37 @@
+# Build output
+target/
+dist/
+out-tsc/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# Node
+node_modules/
+.angular/
+npm-debug.log*
+
+# Test and coverage output
+coverage/
+.nyc_output/
+
+# IDE
+.idea/
+*.iml
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local overrides - never commit secrets
+*.local
+.env
+.env.*
+application-local.yml
