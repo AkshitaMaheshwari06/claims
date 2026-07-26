@@ -25,7 +25,7 @@ public class RecordingEventPublisher implements DomainEventPublisher {
     }
 
     public List<Class<?>> publishedTypes() {
-        return published.stream().map(event -> (Class<?>) event.getClass()).toList();
+        return published.stream().<Class<?>>map(e -> e.getClass()).toList();
     }
 
     public void clear() {
