@@ -1,0 +1,86 @@
+# Default profile: everything in-process. `mvn spring-boot:run` needs no Docker, no broker,
+# no database server. That is a deliberate choice for an assessment build - the panel should be
+# able to clone and run in one command - and the production paths are one profile away.
+spring:
+  application:
+    name: claims-platform
+  datasource:
+    url: jdbc:h2:mem:claims;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      # create-drop is right for an in-memory dev database and wrong for anything durable.
+      # The postgres profile below switches to `validate` against the checked-in schema.
+      ddl-auto: create-drop
+    open-in-view: false        # avoid lazy loading in the view layer; all reads are explicit
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  h2:
+    console:
+      enabled: true            # http://localhost:8080/h2-console during the walkthrough demo
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: 8080
+  error:
+    include-message: never     # error bodies come from ApiExceptionHandler, not the servlet default
+
+claims:
+  seed-data: true              # demo claims at various lifecycle stages on startup
+  cors:
+    allowed-origins: http://localhost:4200
+  kafka:
+    enabled: false             # outbox still records every event; the relay is simply idle
+    relay-interval-ms: 1000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.chubb.claims: DEBUG
+
+---
+# Real infrastructure: docker compose up, then mvn -Ppostgres spring-boot:run
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: jdbc:postgresql://localhost:5432/claims
+    username: claims
+    password: claims
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all                # do not consider an event published until the ISR has it
+      retries: 5
+      properties:
+        enable.idempotence: true
+
+claims:
+  seed-data: false
+  kafka:
+    enabled: true
