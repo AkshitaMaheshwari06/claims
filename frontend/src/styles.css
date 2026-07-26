@@ -1,0 +1,52 @@
+/* Deliberately plain. A design system was not the point of this exercise, and time spent on
+   CSS is time not spent on the backend the brief asked us to prioritise. */
+:root {
+  --ink: #1b1f24;
+  --muted: #5c6672;
+  --line: #dfe3e8;
+  --accent: #0b5cab;
+  --warn: #a8560b;
+  --bad: #a3241f;
+  --good: #1d6b3f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: #f6f7f9;
+}
+.layout { max-width: 1000px; margin: 0 auto; padding: 0 20px 60px; }
+nav.top { background: #fff; border-bottom: 1px solid var(--line); padding: 14px 20px; }
+nav.top .inner { max-width: 1000px; margin: 0 auto; display: flex; gap: 18px; align-items: center; }
+nav.top a { color: var(--muted); text-decoration: none; }
+nav.top a.active { color: var(--accent); font-weight: 600; }
+nav.top .spacer { flex: 1; }
+h1 { font-size: 22px; margin: 28px 0 4px; }
+h2 { font-size: 17px; margin: 24px 0 8px; }
+p.lede { color: var(--muted); margin-top: 0; }
+table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+tr:last-child td { border-bottom: none; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.metric { font-size: 26px; font-weight: 600; }
+.metric-label { color: var(--muted); font-size: 13px; }
+label { display: block; margin: 12px 0 4px; font-size: 13px; color: var(--muted); }
+input, select, textarea {
+  width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; font: inherit;
+}
+button {
+  padding: 8px 14px; border: none; border-radius: 4px;
+  background: var(--accent); color: #fff; font: inherit; cursor: pointer;
+}
+button.secondary { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.status { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: #eef1f4; color: var(--muted); }
+.status.SETTLED { background: #e4f2ea; color: var(--good); }
+.status.REJECTED { background: #f7e7e6; color: var(--bad); }
+.status.INFO_REQUESTED { background: #fdf0e2; color: var(--warn); }
+.error { color: var(--bad); margin-top: 12px; }
+.empty { color: var(--muted); padding: 20px; background: #fff; border: 1px dashed var(--line); }
