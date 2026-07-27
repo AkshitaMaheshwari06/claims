@@ -101,6 +101,17 @@ Karma + Jasmine.
 - `assess-claim.component.spec.ts` — the actions offered come from the server's
   `allowedTransitions`, and a 409 surfaces the server's message to the officer.
 
+## What a green run looks like
+
+```
+[INFO] Tests run: 131, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+```
+
+**Skipped must be zero.** A skipped test is a test that is not protecting anything, and
+`@Disabled` on a failing test converts a visible failure into an invisible one. If a test cannot
+run, either the code or the test is wrong and the fix belongs in one of them.
+
 ## Known gaps
 
 Stated rather than hidden:

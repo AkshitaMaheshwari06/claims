@@ -261,4 +261,55 @@ class ClaimApplicationServiceTest {
 
         assertThat(service.getById(id.toString()).submittedAt()).isEqualTo(ClaimFixtures.NOW);
     }
+
+    @Nested
+    @DisplayName("event publication")
+    class EventPublication {
+
+        @Test
+        @DisplayName("publishes every lifecycle event even though the repository returns a copy")
+        void publishesEventsEvenWhenTheRepositoryReturnsACopy() {
+            String claimId = submitClaim("key-1").toString();
+            service.triage(new ClaimCommands.TriageClaim(claimId, aud("9000.00")));
+            service.assign(new ClaimCommands.AssignClaim(claimId, OFFICER_ID));
+            service.beginAssessment(claimId);
+            service.requestInformation(
+                    new ClaimCommands.RequestInformation(claimId, "Please send the repair quote."));
+            service.supplyInformation(
+                    new ClaimCommands.SupplyInformation(claimId, CLAIMANT_ID, "Quote attached."));
+            service.approve(new ClaimCommands.ApproveClaim(claimId, aud("7500.00")));
+            service.settle(claimId);
+
+            // Regression guard. The repository returns a rehydrated aggregate with no pending
+            // events, exactly as the JPA adapter does. Draining from that return value instead of
+            // from the mutated instance publishes nothing and reports no error: the claim saves,
+            // the API returns 200, and the whole event stream vanishes. Downstream that means no
+            // audit trail, no claimant notification, and an exposure projection that never moves.
+            assertThat(events.publishedTypes())
+                    .extracting(Class::getSimpleName)
+                    .containsExactly(
+                            "ClaimSubmitted",
+                            "ClaimTriaged",
+                            "ClaimAssigned",
+                            "AssessmentStarted",
+                            "InformationRequested",
+                            "InformationSupplied",
+                            "ClaimApproved",
+                            "ClaimSettled");
+        }
+
+        @Test
+        @DisplayName("drains the aggregate, so a second save publishes nothing twice")
+        void drainsSoEventsArePublishedOnce() {
+            String claimId = submitClaim("key-1").toString();
+            events.clear();
+
+            service.triage(new ClaimCommands.TriageClaim(claimId, aud("9000.00")));
+            service.assign(new ClaimCommands.AssignClaim(claimId, OFFICER_ID));
+
+            // Two actions, two events. If drain were a read rather than a take, the triage event
+            // would be republished with the assignment and every consumer would see it twice.
+            assertThat(events.publishedTypes()).hasSize(2);
+        }
+    }
 }

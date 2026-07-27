@@ -52,7 +52,10 @@ public class ClaimApplicationService {
                 command.type(), command.incident(), clock);
         Claim saved = claims.save(claim);
         idempotencyStore.remember(command.idempotencyKey(), saved.id());
-        publishFrom(saved);
+        // Drain from `claim`, not from `saved`. The repository returns a freshly rehydrated
+        // aggregate whose pending-event list is empty by construction, so publishing from the
+        // return value silently publishes nothing. See publishFrom below.
+        publishFrom(claim);
         return saved.id();
     }
 
@@ -82,7 +85,8 @@ public class ClaimApplicationService {
         ClaimId id = ClaimId.of(command.claimId());
         Claim claim = loadOwnedBy(id, command.claimantId());
         claim.supplyInformation(command.response(), clock);
-        publishFrom(claims.save(claim));
+        claims.save(claim);
+        publishFrom(claim);
     }
 
     @Transactional
@@ -139,7 +143,8 @@ public class ClaimApplicationService {
         ClaimId id = ClaimId.of(claimId);
         Claim claim = claims.findById(id).orElseThrow(() -> new ClaimNotFoundException(id));
         change.accept(claim);
-        publishFrom(claims.save(claim));
+        claims.save(claim);
+        publishFrom(claim);
     }
 
     private Claim loadOwnedBy(ClaimId id, String claimantId) {
@@ -150,6 +155,18 @@ public class ClaimApplicationService {
         return claim;
     }
 
+    /**
+     * Drains and publishes the events recorded on the aggregate instance that was mutated.
+     *
+     * <p>This must be the instance the caller mutated, never the value returned by
+     * {@code claims.save(...)}. The persistence adapter maps the aggregate onto a managed entity
+     * and rebuilds a fresh aggregate from it, and rehydration deliberately starts with no pending
+     * events — a claim loaded from the database has not just had anything happen to it. Draining
+     * the returned copy therefore yields an empty list and the outbox stays empty, with no error
+     * anywhere: the claim saves, the API returns 200, and the entire event stream silently
+     * disappears. {@code ClaimApplicationServiceTest.publishesEventsEvenWhenTheRepositoryReturnsACopy}
+     * pins this behaviour.
+     */
     private void publishFrom(Claim claim) {
         events.publish(claim.drainPendingEvents());
     }

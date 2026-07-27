@@ -38,3 +38,8 @@ application-local.yml
 
 # JetBrains
 .idea/
+
+# Local build/debug output - never commit
+*.log
+backend/debug/
+backend/*.txt

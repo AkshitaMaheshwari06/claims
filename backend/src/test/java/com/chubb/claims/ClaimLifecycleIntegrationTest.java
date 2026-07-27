@@ -12,7 +12,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Map;
@@ -58,8 +57,10 @@ class ClaimLifecycleIntegrationTest {
     }
 
     @Test
-    @Transactional
     @DisplayName("a claim can be lodged, assessed, approved and settled through the API")
+    // Deliberately NOT @Transactional. A test-managed transaction would wrap the whole journey
+    // and roll it back, and — worse — the outbox rows written by each request would never be
+    // visible to the assertion below. The point of this test is that the events survive commit.
     void fullJourney() throws Exception {
         // --- claimant lodges the claim -------------------------------------------------
         String response = mockMvc.perform(post("/api/claimant/claims")

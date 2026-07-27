@@ -18,6 +18,13 @@ import java.util.Optional;
  * pass while the service saves nothing, because a stubbed {@code save} returns whatever it was
  * told to; this fake actually stores, so "save then read back" is a real assertion. It is about
  * forty lines, which is a fair price for tests that mean something.
+ *
+ * <p><strong>{@code save} deliberately returns a rehydrated copy, not the instance it was given.</strong>
+ * That is what the JPA adapter does — it maps the aggregate onto a managed entity and rebuilds a
+ * fresh aggregate from it — and a fake that returns the same instance is not faithful to the port.
+ * The difference is not cosmetic: an unfaithful fake once let a real defect through, where the
+ * service drained events from the return value of {@code save} and published nothing at all.
+ * A fake that lies about the contract is worse than no fake, because it lies convincingly.
  */
 public class InMemoryClaimRepository implements ClaimRepository {
 
@@ -26,7 +33,22 @@ public class InMemoryClaimRepository implements ClaimRepository {
     @Override
     public Claim save(Claim claim) {
         store.put(claim.id(), claim);
-        return claim;
+        return rehydratedCopy(claim);
+    }
+
+    /**
+     * Mirrors what the JPA adapter returns: the same state, reloaded, with no pending events -
+     * because a claim read back from storage has not just had anything happen to it.
+     */
+    private Claim rehydratedCopy(Claim claim) {
+        return Claim.rehydrate(
+                claim.id(), claim.policyNumber(), claim.claimantId(), claim.type(),
+                claim.incident(), claim.submittedAt(), claim.status(), claim.reserve(),
+                claim.settlementAmount().orElse(null),
+                claim.assignedOfficerId().orElse(null),
+                claim.outcomeReason().orElse(null),
+                claim.outstandingQuestion().orElse(null),
+                claim.lastUpdatedAt());
     }
 
     @Override

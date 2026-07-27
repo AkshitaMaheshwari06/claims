@@ -235,3 +235,49 @@ or extend anything and was referenced by no test.
 suppressed symptom ends up in a submission. The two disabled classes would have been the first
 thing a panel found, and "the environment" is not an answer. Everything in this repository is
 either something I wrote or something I read, understood, and decided to keep.
+
+
+---
+
+## 10 — The bug the integration test found
+
+`ClaimLifecycleIntegrationTest` failed with an empty outbox: the full journey ran, every request
+returned the status it should have, and `SELECT * FROM outbox_event` came back with nothing.
+
+**The cause.** The service was draining events from the wrong object:
+
+```java
+publishFrom(claims.save(claim));   // wrong
+```
+
+`ClaimRepositoryAdapter.save()` maps the aggregate onto a managed JPA entity and returns a *fresh*
+aggregate rebuilt from it. Rehydration deliberately starts with an empty pending-event list — a
+claim loaded from the database has not just had anything happen to it. So the drain returned
+nothing, and the outbox stayed empty.
+
+**Why it is the worst kind of bug.** Nothing fails. The claim saves, the API returns 200, the UI
+updates. What disappears is everything downstream: audit trail, claimant notification, SLA clocks,
+the exposure projection. Silent, and invisible until someone asks why no emails went out.
+
+**The fix** is one word in three places — drain from `claim`, the instance that was mutated, never
+from the return value — plus a comment on `publishFrom` explaining why, because the wrong version
+reads perfectly naturally and someone will "tidy" it back.
+
+**The real lesson is about the fake, not the service.** The application-layer tests should have
+caught this in milliseconds and did not, because `InMemoryClaimRepository.save()` returned the
+same instance it was given. The real adapter does not. The fake was not faithful to the port, so
+it passed on code the production adapter breaks — a fake that lies about the contract is worse
+than no fake, because it lies convincingly. I changed it to return a rehydrated copy, which
+reproduced the failure in the unit suite immediately, and added two regression tests: one
+asserting all eight lifecycle events reach the publisher, one asserting drain is a take rather
+than a read so nothing is published twice.
+
+**Also fixed:** the integration test carried `@Transactional`, which wrapped the whole journey in
+a test-managed transaction and rolled it back. The outbox rows were never visible to the
+assertion, which is why the failure looked like an event-publishing bug in one place and a
+persistence bug in another. Removed, with a comment saying why it must stay removed — the point
+of that test is that events survive commit.
+
+**And:** added `maven-enforcer-plugin` requiring JDK 21. Every confusing failure in this build so
+far has been a toolchain mismatch presenting as a code defect. Now it fails on the first line with
+a sentence that says what to do.
