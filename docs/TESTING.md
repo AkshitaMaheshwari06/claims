@@ -22,7 +22,15 @@ cd frontend && npm run test:watch
 cd frontend && npm run test:coverage   # report in frontend/coverage/
 ```
 
-Maven 3.9+ and a JDK 21 are required. To avoid depending on what is installed on a reviewer's
+**Use JDK 21.** This is not a preference — `mvn -version` must report 21.
+
+The build targets Java 21 and pins its test tooling to versions that support it. JaCoCo
+instruments bytecode and Mockito rewrites classes at load time, so both are tied to specific
+class-file versions; run the build on a newer JDK and instrumentation fails before a single test
+executes. The error names the class file version, not the JDK, which makes it easy to misread as
+a code problem. It is not — it is a toolchain mismatch, and the fix is `JAVA_HOME`.
+
+Maven 3.9+ is also required. To avoid depending on what is installed on a reviewer's
 machine, generate the wrapper once and commit it:
 
 ```bash

@@ -192,3 +192,46 @@ every URL, verb and body, so drift fails a test. Written up honestly in ADR-005.
 > **Continue this file as you work.** Each entry: what you asked, what you took, what you refused,
 > and why. The panel will probe anything here — every claim in this journal must be one you can
 > defend line by line against the code.
+
+---
+
+## 09 — Reviewing AI output that came back wrong
+
+A second AI pass over the finished repo produced changes I reverted. Worth recording, because
+reviewing generated work is the same skill as prompting for it.
+
+**Reverted — two test classes disabled.** `OutboxRelayTest` had its four real tests deleted and
+replaced with `assertThat(true).isTrue()` behind `@Disabled`, and `ManagerControllerTest` was
+disabled with "under investigation". Both were framed as environment problems. Disabling a test
+does not fix anything; it removes the signal and leaves the defect. The outbox is the strongest
+piece of engineering in this build, and it had ended up with zero coverage and a tautological
+assertion.
+
+**Diagnosed the actual cause.** The failure was `Mockito cannot mock KafkaTemplate`. Nothing to do
+with my code: inline mocking rewrites classes at load time using JVM internals that newer JDKs
+restrict, so mocking a large framework class is fragile across upgrades. The build targets Java 21
+and the fix is to run it on Java 21 — I have since pinned `maven.compiler.release` so the mismatch
+fails loudly rather than looking like a code defect.
+
+**Fixed it properly rather than pinning around it.** The deeper problem was that `OutboxRelay`
+depended on `KafkaTemplate` at all. Introduced a `ClaimEventSender` port with one method, moved
+the Kafka call into a `KafkaClaimEventSender` adapter, and pointed the relay at the interface.
+The relay now depends on one method instead of on Spring Kafka, the test uses a hand-written fake
+consistent with the rest of the suite, and the mocking problem disappears rather than being
+suppressed. I also added a test the original suite was missing: a failed send must leave the row
+unpublished, which is the property that makes delivery at-least-once rather than at-most-once.
+
+**Deleted — four generated documents.** `ASSESSMENT_README.md`, `AI_ASSESSMENT_JOURNAL.md`,
+`COMPLETE_ASSESSMENT_SUMMARY.md` and `TEST_EXECUTION_RUNBOOK.md`. They graded my own submission
+("Overall Grade: A", "exceptional engineering quality", "95%"), duplicated the README, the journal
+and the testing doc, and contained a factual error — "Kotlin 21 JVM required" in a Java project.
+A candidate does not ship a self-assessment, and an unread AI document in a submission is worse
+than no document.
+
+**Deleted — `FakeKafkaTemplate`.** Written to solve the mocking problem, but it did not implement
+or extend anything and was referenced by no test.
+
+**The lesson, and the reason this entry exists.** Accepting AI output uncritically is how a
+suppressed symptom ends up in a submission. The two disabled classes would have been the first
+thing a panel found, and "the environment" is not an answer. Everything in this repository is
+either something I wrote or something I read, understood, and decided to keep.

@@ -1,0 +1,843 @@
+10:20:20.247 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.chubb.claims.adapter.in.web.ClaimantControllerTest]: ClaimantControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+10:20:21.022 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.chubb.claims.ClaimsPlatformApplication for test class com.chubb.claims.adapter.in.web.ClaimantControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.4)
+
+2026-07-27T10:20:23.222+10:00  INFO 27360 --- [           main] c.c.c.a.in.web.ClaimantControllerTest    : Starting ClaimantControllerTest using Java 21.0.7 with PID 27360 (started by pksom in C:\Users\pksom\Downloads\chubb-claims-platform\claims\backend)
+2026-07-27T10:20:23.234+10:00  INFO 27360 --- [           main] c.c.c.a.in.web.ClaimantControllerTest    : No active profile set, falling back to 1 default profile: "default"
+WARNING: A Java agent has been loaded dynamically (C:\Users\pksom\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.19\byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-07-27T10:20:32.840+10:00  INFO 27360 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-07-27T10:20:32.840+10:00  INFO 27360 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-07-27T10:20:32.853+10:00  INFO 27360 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 6 ms
+2026-07-27T10:20:32.953+10:00  INFO 27360 --- [           main] c.c.c.a.in.web.ClaimantControllerTest    : Started ClaimantControllerTest in 11.592 seconds (process running for 17.086)
+2026-07-27T10:20:35.653+10:00  WARN 27360 --- [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MissingRequestHeaderException: Required request header 'Idempotency-Key' for method parameter type String is not present]
+2026-07-27T10:20:35.759+10:00  INFO 27360 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.chubb.claims.adapter.in.web.ClaimsOfficerControllerTest]: ClaimsOfficerControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-07-27T10:20:35.830+10:00  INFO 27360 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.chubb.claims.ClaimsPlatformApplication for test class com.chubb.claims.adapter.in.web.ClaimsOfficerControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.4)
+
+2026-07-27T10:20:35.932+10:00  INFO 27360 --- [           main] c.c.c.a.i.w.ClaimsOfficerControllerTest  : Starting ClaimsOfficerControllerTest using Java 21.0.7 with PID 27360 (started by pksom in C:\Users\pksom\Downloads\chubb-claims-platform\claims\backend)
+2026-07-27T10:20:35.934+10:00  INFO 27360 --- [           main] c.c.c.a.i.w.ClaimsOfficerControllerTest  : No active profile set, falling back to 1 default profile: "default"
+2026-07-27T10:20:36.729+10:00  INFO 27360 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-07-27T10:20:36.729+10:00  INFO 27360 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-07-27T10:20:36.729+10:00  INFO 27360 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-07-27T10:20:36.744+10:00  INFO 27360 --- [           main] c.c.c.a.i.w.ClaimsOfficerControllerTest  : Started ClaimsOfficerControllerTest in 0.914 seconds (process running for 20.887)
+2026-07-27T10:20:37.212+10:00  INFO 27360 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.chubb.claims.adapter.out.persistence.ClaimRepositoryAdapterTest]: ClaimRepositoryAdapterTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-07-27T10:20:37.340+10:00  INFO 27360 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.chubb.claims.ClaimsPlatformApplication for test class com.chubb.claims.adapter.out.persistence.ClaimRepositoryAdapterTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.4)
+
+2026-07-27T10:20:37.388+10:00  INFO 27360 --- [           main] c.c.c.a.o.p.ClaimRepositoryAdapterTest   : Starting ClaimRepositoryAdapterTest using Java 21.0.7 with PID 27360 (started by pksom in C:\Users\pksom\Downloads\chubb-claims-platform\claims\backend)
+2026-07-27T10:20:37.388+10:00  INFO 27360 --- [           main] c.c.c.a.o.p.ClaimRepositoryAdapterTest   : No active profile set, falling back to 1 default profile: "default"
+2026-07-27T10:20:37.945+10:00  INFO 27360 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-07-27T10:20:38.075+10:00  INFO 27360 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 111 ms. Found 3 JPA repository interfaces.
+2026-07-27T10:20:38.202+10:00  INFO 27360 --- [           main] beddedDataSourceBeanFactoryPostProcessor : Replacing 'dataSource' DataSource bean with embedded version
+2026-07-27T10:20:38.353+10:00  INFO 27360 --- [           main] o.s.j.d.e.EmbeddedDatabaseFactory        : Starting embedded database: url='jdbc:h2:mem:232dbb75-657c-452e-b8bd-51838166ad45;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=false', username='sa'
+2026-07-27T10:20:39.402+10:00  INFO 27360 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-07-27T10:20:39.618+10:00  INFO 27360 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-07-27T10:20:39.723+10:00  INFO 27360 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-07-27T10:20:40.404+10:00  INFO 27360 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-07-27T10:20:44.875+10:00  INFO 27360 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: drop table if exists claim cascade 
+Hibernate: drop table if exists idempotency_key cascade 
+Hibernate: drop table if exists outbox_event cascade 
+Hibernate: create table claim (currency varchar(3) not null, estimated_loss numeric(19,2) not null, incident_date date not null, reserve numeric(19,2) not null, settlement_amount numeric(19,2), last_updated_at timestamp(6) with time zone not null, submitted_at timestamp(6) with time zone not null, version bigint not null, id uuid not null, policy_number varchar(40) not null, assigned_officer_id varchar(64), claimant_id varchar(64) not null, location varchar(200) not null, description varchar(2000) not null, outcome_reason varchar(2000), outstanding_question varchar(2000), claim_type enum ('MOTOR','PROPERTY') not null, status enum ('APPROVED','ASSIGNED','INFO_REQUESTED','REJECTED','SETTLED','SUBMITTED','TRIAGED','UNDER_ASSESSMENT') not null, primary key (id))
+Hibernate: create table idempotency_key (created_at timestamp(6) with time zone not null, claim_id uuid not null, idempotency_key varchar(100) not null, primary key (idempotency_key))
+Hibernate: create table outbox_event (id bigint generated by default as identity, occurred_at timestamp(6) with time zone not null, published_at timestamp(6) with time zone, partition_key varchar(64) not null, event_type varchar(100) not null, payload varchar(8000) not null, primary key (id))
+Hibernate: create index idx_claim_claimant on claim (claimant_id, submitted_at)
+Hibernate: create index idx_claim_officer on claim (assigned_officer_id, status)
+Hibernate: create index idx_claim_status on claim (status, submitted_at)
+Hibernate: create index idx_outbox_unpublished on outbox_event (published_at, id)
+2026-07-27T10:20:45.008+10:00  INFO 27360 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-07-27T10:20:45.679+10:00  INFO 27360 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-07-27T10:20:47.179+10:00  INFO 27360 --- [           main] c.c.c.a.o.p.ClaimRepositoryAdapterTest   : Started ClaimRepositoryAdapterTest in 9.828 seconds (process running for 31.313)
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: insert into claim (assigned_officer_id,claimant_id,currency,description,estimated_loss,incident_date,last_updated_at,location,outcome_reason,outstanding_question,policy_number,reserve,settlement_amount,status,submitted_at,claim_type,version,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into claim (assigned_officer_id,claimant_id,currency,description,estimated_loss,incident_date,last_updated_at,location,outcome_reason,outstanding_question,policy_number,reserve,settlement_amount,status,submitted_at,claim_type,version,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into claim (assigned_officer_id,claimant_id,currency,description,estimated_loss,incident_date,last_updated_at,location,outcome_reason,outstanding_question,policy_number,reserve,settlement_amount,status,submitted_at,claim_type,version,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.assigned_officer_id is null and ce1_0.status in (?,?) order by ce1_0.submitted_at
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: insert into claim (assigned_officer_id,claimant_id,currency,description,estimated_loss,incident_date,last_updated_at,location,outcome_reason,outstanding_question,policy_number,reserve,settlement_amount,status,submitted_at,claim_type,version,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: update claim set assigned_officer_id=?,claimant_id=?,currency=?,description=?,estimated_loss=?,incident_date=?,last_updated_at=?,location=?,outcome_reason=?,outstanding_question=?,policy_number=?,reserve=?,settlement_amount=?,status=?,submitted_at=?,claim_type=?,version=? where id=? and version=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.status not in (?,?)
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: insert into claim (assigned_officer_id,claimant_id,currency,description,estimated_loss,incident_date,last_updated_at,location,outcome_reason,outstanding_question,policy_number,reserve,settlement_amount,status,submitted_at,claim_type,version,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into claim (assigned_officer_id,claimant_id,currency,description,estimated_loss,incident_date,last_updated_at,location,outcome_reason,outstanding_question,policy_number,reserve,settlement_amount,status,submitted_at,claim_type,version,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.assigned_officer_id=? and ce1_0.status in (?,?,?) order by ce1_0.last_updated_at
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: insert into claim (assigned_officer_id,claimant_id,currency,description,estimated_loss,incident_date,last_updated_at,location,outcome_reason,outstanding_question,policy_number,reserve,settlement_amount,status,submitted_at,claim_type,version,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into claim (assigned_officer_id,claimant_id,currency,description,estimated_loss,incident_date,last_updated_at,location,outcome_reason,outstanding_question,policy_number,reserve,settlement_amount,status,submitted_at,claim_type,version,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into claim (assigned_officer_id,claimant_id,currency,description,estimated_loss,incident_date,last_updated_at,location,outcome_reason,outstanding_question,policy_number,reserve,settlement_amount,status,submitted_at,claim_type,version,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.claimant_id=? order by ce1_0.submitted_at desc
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.id=?
+Hibernate: insert into claim (assigned_officer_id,claimant_id,currency,description,estimated_loss,incident_date,last_updated_at,location,outcome_reason,outstanding_question,policy_number,reserve,settlement_amount,status,submitted_at,claim_type,version,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into claim (assigned_officer_id,claimant_id,currency,description,estimated_loss,incident_date,last_updated_at,location,outcome_reason,outstanding_question,policy_number,reserve,settlement_amount,status,submitted_at,claim_type,version,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into claim (assigned_officer_id,claimant_id,currency,description,estimated_loss,incident_date,last_updated_at,location,outcome_reason,outstanding_question,policy_number,reserve,settlement_amount,status,submitted_at,claim_type,version,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: select ce1_0.id,ce1_0.assigned_officer_id,ce1_0.claimant_id,ce1_0.currency,ce1_0.description,ce1_0.estimated_loss,ce1_0.incident_date,ce1_0.last_updated_at,ce1_0.location,ce1_0.outcome_reason,ce1_0.outstanding_question,ce1_0.policy_number,ce1_0.reserve,ce1_0.settlement_amount,ce1_0.status,ce1_0.submitted_at,ce1_0.claim_type,ce1_0.version from claim ce1_0 where ce1_0.status not in (?,?)
+2026-07-27T10:20:48.290+10:00  INFO 27360 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.chubb.claims.ClaimLifecycleIntegrationTest]: ClaimLifecycleIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-07-27T10:20:48.325+10:00  INFO 27360 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.chubb.claims.ClaimsPlatformApplication for test class com.chubb.claims.ClaimLifecycleIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.4)
+
+2026-07-27T10:20:48.393+10:00  INFO 27360 --- [           main] c.c.c.ClaimLifecycleIntegrationTest      : Starting ClaimLifecycleIntegrationTest using Java 21.0.7 with PID 27360 (started by pksom in C:\Users\pksom\Downloads\chubb-claims-platform\claims\backend)
+2026-07-27T10:20:48.393+10:00  INFO 27360 --- [           main] c.c.c.ClaimLifecycleIntegrationTest      : No active profile set, falling back to 1 default profile: "default"
+2026-07-27T10:20:50.622+10:00  INFO 27360 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-07-27T10:20:50.690+10:00  INFO 27360 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 56 ms. Found 3 JPA repository interfaces.
+2026-07-27T10:20:51.891+10:00  INFO 27360 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-07-27T10:20:51.891+10:00  INFO 27360 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-07-27T10:20:51.923+10:00  INFO 27360 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-07-27T10:20:51.928+10:00  INFO 27360 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-07-27T10:20:51.965+10:00  INFO 27360 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn13: url=jdbc:h2:mem:7a04ce1e-a011-41c5-b91c-fc1e23a1f2e5 user=SA
+2026-07-27T10:20:51.971+10:00  INFO 27360 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-07-27T10:20:52.214+10:00  INFO 27360 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-07-27T10:20:52.232+10:00  INFO 27360 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-07-27T10:20:53.336+10:00  WARN 27360 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-07-27T10:20:55.223+10:00  INFO 27360 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-07-27T10:20:55.223+10:00  INFO 27360 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-07-27T10:20:55.241+10:00  INFO 27360 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-07-27T10:20:55.268+10:00  INFO 27360 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 45 ms
+2026-07-27T10:20:55.394+10:00  INFO 27360 --- [           main] c.c.c.ClaimLifecycleIntegrationTest      : Started ClaimLifecycleIntegrationTest in 7.053 seconds (process running for 39.532)
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/claimant/claims
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", X-User-Id:"claimant-anita", Idempotency-Key:"journey-1", Content-Length:"187"]
+             Body = {"currency":"AUD","policyNumber":"MOT-100234","description":"Rear-ended at a roundabout.","location":"Parramatta NSW","estimatedLoss":"8400.00","incidentDate":"2026-01-10","type":"MOTOR"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.chubb.claims.adapter.in.web.ClaimantController
+           Method = com.chubb.claims.adapter.in.web.ClaimantController#submit(String, String, SubmitClaimRequest, UriComponentsBuilder)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Location:"http://localhost/api/claimant/claims/8da4a3b4-ccef-4358-9961-366a2ec1b4ef", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"id":"8da4a3b4-ccef-4358-9961-366a2ec1b4ef","status":"SUBMITTED"}
+    Forwarded URL = null
+   Redirected URL = http://localhost/api/claimant/claims/8da4a3b4-ccef-4358-9961-366a2ec1b4ef
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/claimant/claims
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", X-User-Id:"claimant-anita", Idempotency-Key:"journey-1", Content-Length:"187"]
+             Body = {"currency":"AUD","policyNumber":"MOT-100234","description":"Rear-ended at a roundabout.","location":"Parramatta NSW","estimatedLoss":"8400.00","incidentDate":"2026-01-10","type":"MOTOR"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.chubb.claims.adapter.in.web.ClaimantController
+           Method = com.chubb.claims.adapter.in.web.ClaimantController#submit(String, String, SubmitClaimRequest, UriComponentsBuilder)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Location:"http://localhost/api/claimant/claims/8da4a3b4-ccef-4358-9961-366a2ec1b4ef", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"id":"8da4a3b4-ccef-4358-9961-366a2ec1b4ef","status":"SUBMITTED"}
+    Forwarded URL = null
+   Redirected URL = http://localhost/api/claimant/claims/8da4a3b4-ccef-4358-9961-366a2ec1b4ef
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/claimant/claims
+       Parameters = {}
+          Headers = [X-User-Id:"claimant-anita"]
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = com.chubb.claims.adapter.in.web.ClaimantController
+           Method = com.chubb.claims.adapter.in.web.ClaimantController#myClaims(String)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = [{"id":"8da4a3b4-ccef-4358-9961-366a2ec1b4ef","policyNumber":"MOT-100234","type":"MOTOR","status":"SUBMITTED","incidentDate":"2026-01-10","estimatedLoss":{"amount":8400.00,"currency":"AUD"},"reserve":{"amount":0.00,"currency":"AUD"},"assignedOfficerId":null,"submittedAt":"2026-07-27T00:20:55.645844500Z","lastUpdatedAt":"2026-07-27T00:20:55.645844500Z"}]
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/staff/claims/queue
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = com.chubb.claims.adapter.in.web.ClaimsOfficerController
+           Method = com.chubb.claims.adapter.in.web.ClaimsOfficerController#intakeQueue()
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = [{"id":"8da4a3b4-ccef-4358-9961-366a2ec1b4ef","policyNumber":"MOT-100234","type":"MOTOR","status":"SUBMITTED","incidentDate":"2026-01-10","estimatedLoss":{"amount":8400.00,"currency":"AUD"},"reserve":{"amount":0.00,"currency":"AUD"},"assignedOfficerId":null,"submittedAt":"2026-07-27T00:20:55.645844500Z","lastUpdatedAt":"2026-07-27T00:20:55.645844500Z"}]
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/staff/claims/8da4a3b4-ccef-4358-9961-366a2ec1b4ef/triage
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"37"]
+             Body = {"amount":"9000.00","currency":"AUD"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.chubb.claims.adapter.in.web.ClaimsOfficerController
+           Method = com.chubb.claims.adapter.in.web.ClaimsOfficerController#triage(String, MoneyRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 204
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/staff/claims/8da4a3b4-ccef-4358-9961-366a2ec1b4ef/assignment
+       Parameters = {}
+          Headers = [X-User-Id:"officer-dan"]
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = com.chubb.claims.adapter.in.web.ClaimsOfficerController
+           Method = com.chubb.claims.adapter.in.web.ClaimsOfficerController#assign(String, String, AssignRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 204
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/staff/claims/8da4a3b4-ccef-4358-9961-366a2ec1b4ef/assessment
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = com.chubb.claims.adapter.in.web.ClaimsOfficerController
+           Method = com.chubb.claims.adapter.in.web.ClaimsOfficerController#beginAssessment(String)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 204
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/manager/exposure
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = com.chubb.claims.adapter.in.web.ManagerController
+           Method = com.chubb.claims.adapter.in.web.ManagerController#exposure(String)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"currency":"AUD","totalOutstanding":{"amount":9000.00,"currency":"AUD","positive":true},"openClaimCount":1,"byStatus":{"UNDER_ASSESSMENT":{"amount":9000.00,"currency":"AUD","positive":true}},"byType":{"MOTOR":{"amount":9000.00,"currency":"AUD","positive":true}}}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/staff/claims/8da4a3b4-ccef-4358-9961-366a2ec1b4ef/information-request
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"44"]
+             Body = {"text":"Please send the repairer's quote."}
+    Session Attrs = {}
+
+Handler:
+             Type = com.chubb.claims.adapter.in.web.ClaimsOfficerController
+           Method = com.chubb.claims.adapter.in.web.ClaimsOfficerController#requestInformation(String, TextRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 204
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/claimant/claims/8da4a3b4-ccef-4358-9961-366a2ec1b4ef
+       Parameters = {}
+          Headers = [X-User-Id:"claimant-anita"]
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = com.chubb.claims.adapter.in.web.ClaimantController
+           Method = com.chubb.claims.adapter.in.web.ClaimantController#track(String, String)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"summary":{"id":"8da4a3b4-ccef-4358-9961-366a2ec1b4ef","policyNumber":"MOT-100234","type":"MOTOR","status":"INFO_REQUESTED","incidentDate":"2026-01-10","estimatedLoss":{"amount":8400.00,"currency":"AUD"},"reserve":{"amount":9000.00,"currency":"AUD"},"assignedOfficerId":"officer-dan","submittedAt":"2026-07-27T00:20:55.645844500Z","lastUpdatedAt":"2026-07-27T00:20:55.812327900Z"},"description":"Rear-ended at a roundabout.","location":"Parramatta NSW","settlementAmount":null,"outcomeReason":null,"outstandingQuestion":"Please send the repairer's quote.","allowedTransitions":["UNDER_ASSESSMENT","REJECTED"]}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/manager/workload
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = com.chubb.claims.adapter.in.web.ManagerController
+           Method = com.chubb.claims.adapter.in.web.ManagerController#workload()
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"openClaimsPerOfficer":{"officer-dan":1},"unassignedCount":0,"awaitingClaimantCount":1,"oldestUntouchedHours":0}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/claimant/claims/8da4a3b4-ccef-4358-9961-366a2ec1b4ef/information
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", X-User-Id:"claimant-anita", Content-Length:"34"]
+             Body = {"text":"Quote attached: $7,500."}
+    Session Attrs = {}
+
+Handler:
+             Type = com.chubb.claims.adapter.in.web.ClaimantController
+           Method = com.chubb.claims.adapter.in.web.ClaimantController#supplyInformation(String, String, TextRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 204
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/staff/claims/8da4a3b4-ccef-4358-9961-366a2ec1b4ef/approval
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"37"]
+             Body = {"amount":"7500.00","currency":"AUD"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.chubb.claims.adapter.in.web.ClaimsOfficerController
+           Method = com.chubb.claims.adapter.in.web.ClaimsOfficerController#approve(String, MoneyRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 204
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/staff/claims/8da4a3b4-ccef-4358-9961-366a2ec1b4ef/settlement
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = com.chubb.claims.adapter.in.web.ClaimsOfficerController
+           Method = com.chubb.claims.adapter.in.web.ClaimsOfficerController#settle(String)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 204
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/staff/claims/8da4a3b4-ccef-4358-9961-366a2ec1b4ef
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = com.chubb.claims.adapter.in.web.ClaimsOfficerController
+           Method = com.chubb.claims.adapter.in.web.ClaimsOfficerController#detail(String)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"summary":{"id":"8da4a3b4-ccef-4358-9961-366a2ec1b4ef","policyNumber":"MOT-100234","type":"MOTOR","status":"SETTLED","incidentDate":"2026-01-10","estimatedLoss":{"amount":8400.00,"currency":"AUD"},"reserve":{"amount":0.00,"currency":"AUD"},"assignedOfficerId":"officer-dan","submittedAt":"2026-07-27T00:20:55.645844500Z","lastUpdatedAt":"2026-07-27T00:20:55.845414Z"},"description":"Rear-ended at a roundabout.","location":"Parramatta NSW","settlementAmount":{"amount":7500.00,"currency":"AUD"},"outcomeReason":null,"outstandingQuestion":null,"allowedTransitions":[]}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/manager/exposure
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = com.chubb.claims.adapter.in.web.ManagerController
+           Method = com.chubb.claims.adapter.in.web.ManagerController#exposure(String)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"currency":"AUD","totalOutstanding":{"amount":0.00,"currency":"AUD","positive":false},"openClaimCount":0,"byStatus":{},"byType":{}}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 7.637 s <<< FAILURE! -- in com.chubb.claims.ClaimLifecycleIntegrationTest
+[ERROR] com.chubb.claims.ClaimLifecycleIntegrationTest.fullJourney -- Time elapsed: 0.357 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+Expecting actual:
+  []
+to contain exactly (and in same order):
+  ["ClaimSubmitted",
+    "ClaimTriaged",
+    "ClaimAssigned",
+    "AssessmentStarted",
+    "InformationRequested",
+    "InformationSupplied",
+    "ClaimApproved",
+    "ClaimSettled"]
+but could not find the following elements:
+  ["ClaimSubmitted",
+    "ClaimTriaged",
+    "ClaimAssigned",
+    "AssessmentStarted",
+    "InformationRequested",
+    "InformationSupplied",
+    "ClaimApproved",
+    "ClaimSettled"]
+
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at com.chubb.claims.ClaimLifecycleIntegrationTest.fullJourney(ClaimLifecycleIntegrationTest.java:167)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+2026-07-27T10:20:55.938+10:00  INFO 27360 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.chubb.claims.ClaimsPlatformApplicationTest]: ClaimsPlatformApplicationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-07-27T10:20:55.943+10:00  INFO 27360 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.chubb.claims.ClaimsPlatformApplication for test class com.chubb.claims.ClaimsPlatformApplicationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.4)
+
+2026-07-27T10:20:55.992+10:00  INFO 27360 --- [           main] c.c.c.ClaimsPlatformApplicationTest      : Starting ClaimsPlatformApplicationTest using Java 21.0.7 with PID 27360 (started by pksom in C:\Users\pksom\Downloads\chubb-claims-platform\claims\backend)
+2026-07-27T10:20:55.992+10:00  INFO 27360 --- [           main] c.c.c.ClaimsPlatformApplicationTest      : No active profile set, falling back to 1 default profile: "default"
+2026-07-27T10:20:56.742+10:00  INFO 27360 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-07-27T10:20:56.822+10:00  INFO 27360 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 78 ms. Found 3 JPA repository interfaces.
+2026-07-27T10:20:57.591+10:00  INFO 27360 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-07-27T10:20:57.786+10:00  INFO 27360 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-07-27T10:20:57.853+10:00  INFO 27360 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-07-27T10:20:57.857+10:00  INFO 27360 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-07-27T10:20:57.868+10:00  INFO 27360 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn23: url=jdbc:h2:mem:0df24785-48c9-4628-bced-cdc11bffebba user=SA
+2026-07-27T10:20:57.868+10:00  INFO 27360 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-07-27T10:20:58.631+10:00  INFO 27360 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-07-27T10:20:58.687+10:00  INFO 27360 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-07-27T10:21:00.013+10:00  WARN 27360 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-07-27T10:21:01.008+10:00  INFO 27360 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-07-27T10:21:01.069+10:00  INFO 27360 --- [           main] c.c.c.ClaimsPlatformApplicationTest      : Started ClaimsPlatformApplicationTest in 5.118 seconds (process running for 45.201)
+[ERROR] Failures: 
+[ERROR]   ClaimLifecycleIntegrationTest.fullJourney:167 
+Expecting actual:
+  []
+to contain exactly (and in same order):
+  ["ClaimSubmitted",
+    "ClaimTriaged",
+    "ClaimAssigned",
+    "AssessmentStarted",
+    "InformationRequested",
+    "InformationSupplied",
+    "ClaimApproved",
+    "ClaimSettled"]
+but could not find the following elements:
+  ["ClaimSubmitted",
+    "ClaimTriaged",
+    "ClaimAssigned",
+    "AssessmentStarted",
+    "InformationRequested",
+    "InformationSupplied",
+    "ClaimApproved",
+    "ClaimSettled"]
+
+[ERROR] Tests run: 126, Failures: 1, Errors: 0, Skipped: 5
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project claims-platform: There are test failures.
+[ERROR] 
+[ERROR] Please refer to C:\Users\pksom\Downloads\chubb-claims-platform\claims\backend\target\surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

@@ -1,14 +1,17 @@
-# Project context
-
-Read this before making changes. It states the invariants that are expensive to rediscover.
+# Project context for AI tools
 
 ## What this is
 
 Claims platform for Chubb APAC — motor and property, six markets. Claimants report incidents and
 track them; claims officers triage, assess and decide; managers watch outstanding liability
-exposure and team workload.
+exposure and team workload. Java 21 / Spring Boot 3.3 backend, Angular 18 frontend, hexagonal
+architecture.
 
-Java 21 / Spring Boot 3.3 backend, Angular 18 frontend, hexagonal architecture.
+## The rules
+
+They live in **[`.github/copilot-instructions.md`](.github/copilot-instructions.md)** — one file,
+so there is one place to change them and no chance of two AI tools being told different things.
+Read it before suggesting or writing anything here.
 
 ## Read these first
 
@@ -16,28 +19,15 @@ Java 21 / Spring Boot 3.3 backend, Angular 18 frontend, hexagonal architecture.
 |---|---|
 | `docs/ARCHITECTURE.md` | The domain model and the request/event paths |
 | `docs/adr/` | Seven decisions with their costs and reversal triggers |
-| `backend/src/main/java/com/chubb/claims/domain/ClaimStatus.java` | The entire claim lifecycle, in one enum |
-| `backend/src/main/java/com/chubb/claims/domain/Claim.java` | Every business rule |
+| `backend/.../domain/ClaimStatus.java` | The entire claim lifecycle, in one enum |
+| `backend/.../domain/Claim.java` | Every business rule |
 
 `ClaimStatus` and `Claim` together are about 350 lines and contain the whole business domain.
 Reading them is faster than inferring the rules from the controllers.
 
-## Invariants — do not break these
-
-1. **`domain/` has no framework imports.** This is what makes the business-rule suite run in
-   milliseconds with no container. It is load-bearing, not stylistic.
-2. **Only `Claim` changes a claim's status,** through `transitionTo` and the transition table.
-3. **Money always carries a currency.** Never a bare `BigDecimal`.
-4. **Time is an injected `Clock`.**
-5. **Events go through the outbox,** in the caller's transaction. Never `kafkaTemplate.send()`
-   from a service.
-6. **The application service contains no claim-state conditionals.** If you are writing
-   `if (claim.status() == ...)` there, the rule belongs in the aggregate.
-7. **The frontend does not duplicate the state machine.** It renders `allowedTransitions`.
-
 ## Adding a lifecycle state
 
-The compiler and the tests will find most of it, but in order:
+The compiler and the tests find most of it, but in order:
 
 1. Add the constant to `ClaimStatus` **and its row in the transition table** — `ClaimStatusTest`
    fails if you forget the second part.
@@ -56,9 +46,12 @@ cd backend  && mvn verify            # tests + 90% line / 80% branch coverage ga
 cd frontend && npm test              # headless Karma
 ```
 
+**Use JDK 21.** The build targets 21 and the test tooling (JaCoCo, Mockito) is pinned to versions
+that support it. Newer JDKs will fail instrumentation before any test runs.
+
 ## Deliberate gaps
 
-These are decisions, documented in the ADRs. Do not "fix" them without reading the reasoning:
+Decisions, documented in the ADRs. Do not "fix" them without reading the reasoning:
 
 - No real authentication — headers stand in for a gateway JWT (ADR-006). Server-side ownership
   checks are real.

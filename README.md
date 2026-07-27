@@ -70,8 +70,6 @@ Start here, in this order:
 | **[docs/AI_JOURNAL.md](docs/AI_JOURNAL.md)** | What I asked the AI, what I accepted, what I overrode |
 | **[docs/PROMPTS.md](docs/PROMPTS.md)** | The prompts themselves |
 | **[docs/TESTING.md](docs/TESTING.md)** | Test strategy, coverage policy, known gaps |
-| **[docs/WALKTHROUGH.md](docs/WALKTHROUGH.md)** | Presentation notes and answers to the likely panel questions |
-| **[docs/SETUP_GUIDE.md](docs/SETUP_GUIDE.md)** | VS Code, Git, GitHub and Copilot, start to finish |
 
 ## The one-paragraph version
 

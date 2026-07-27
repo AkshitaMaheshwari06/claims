@@ -2,9 +2,7 @@ package com.chubb.claims.adapter.out.messaging;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -31,13 +29,12 @@ public class OutboxRelay {
     private static final Logger log = LoggerFactory.getLogger(OutboxRelay.class);
 
     private final OutboxEventJpaRepository outbox;
-    private final KafkaTemplate<String, String> kafkaTemplate;
+    private final ClaimEventSender sender;
     private final Clock clock;
 
-    @Autowired
-    OutboxRelay(OutboxEventJpaRepository outbox, KafkaTemplate<String, String> kafkaTemplate, Clock clock) {
+    OutboxRelay(OutboxEventJpaRepository outbox, ClaimEventSender sender, Clock clock) {
         this.outbox = outbox;
-        this.kafkaTemplate = kafkaTemplate;
+        this.sender = sender;
         this.clock = clock;
     }
 
@@ -46,7 +43,7 @@ public class OutboxRelay {
     public void relayPendingEvents() {
         List<OutboxEventEntity> pending = outbox.findTop100ByPublishedAtIsNullOrderByIdAsc();
         for (OutboxEventEntity event : pending) {
-            kafkaTemplate.send(ClaimEventTopics.CLAIM_LIFECYCLE, event.getPartitionKey(), event.getPayload());
+            sender.send(ClaimEventTopics.CLAIM_LIFECYCLE, event.getPartitionKey(), event.getPayload());
             event.markPublished(clock.instant());
         }
         if (!pending.isEmpty()) {
